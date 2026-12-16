@@ -21,20 +21,20 @@ This project implements a chatbot capable of interacting with Google Calendar us
     *(Assuming you have a `requirements.txt` file. If not, you'll need to install the necessary packages like `langchain`, `langchain-openai`, `langgraph`, `google-api-python-client`, `google-auth-httplib2`, `google-auth-oauthlib`, `python-dotenv`, `pandas`, `pytz`, `langfuse` etc., manually or generate a `requirements.txt` file.)*
 
 ### Environment Variables
-Create a `.env` file in the root of the `calendarthesis` directory or set the following environment variables in your shell:
+Copy `.env.example` to `.env` and fill in your own values, or set the following environment variables in your shell:
 
 1.  **OpenAI API Key (Required for GPT-4o):**
     ```
     OPENAI_API_KEY="your_openai_api_key"
     ```
-    This is used when `--model "gpt-4o"` is specified. The script also has a hardcoded OpenAI key, but using an environment variable is best practice.
+    This is used when `--model "gpt-4o"` is specified. Set it as an environment variable (or in a local `.env` file); never commit keys to the repository.
 
 2.  **OpenRouter API Key (Required for OpenRouter models):**
     ```
     OPENROUTER_API_KEY="your_openrouter_api_key"
     ```
     This is required if you intend to use models from OpenRouter (e.g., `"mistralai/mistral-7b-instruct"`).
-    **Security Note:** While `main.py` currently includes a default fallback key for OpenRouter, it is **strongly recommended** to set your own key via this environment variable and remove the hardcoded default from the script to avoid exposing sensitive credentials.
+    **Security Note:** Set your own key as an environment variable. API keys are never stored in the code; keep them in your shell environment or a local `.env` file, which is git-ignored.
 
 3.  **OpenRouter Optional Headers (Optional):**
     These are used to identify your site/app to OpenRouter for ranking purposes if you pass them in the `ChatOpenAI` call (currently, these headers are not being explicitly passed in `main.py` after recent changes).
@@ -45,7 +45,7 @@ Create a `.env` file in the root of the `calendarthesis` directory or set the fo
     If not set, `main.py` defines defaults (`http://localhost:3000` and `CalendarThesisApp` respectively), but these are only used if the logic to send headers is re-instated.
 
 4.  **Langfuse (Optional but recommended for tracing):**
-    The script is configured to use Langfuse for tracing. The credentials for Langfuse are currently hardcoded in `get_langfuse_handler()` in both `main.py` and `eval.py`. For better practice, consider moving these to environment variables as well.
+    The script is configured to use Langfuse for tracing. Set the Langfuse credentials as environment variables; `get_langfuse_handler()` in `main.py` (also used by `eval.py`) reads them from there.
     ```
     LANGFUSE_PUBLIC_KEY="pk-lf-..."
     LANGFUSE_SECRET_KEY="sk-lf-..."

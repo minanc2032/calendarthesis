@@ -30,13 +30,14 @@ OPENROUTER_SITE_NAME = os.getenv("OPENROUTER_SITE_NAME", "CalendarThesisApp") # 
 
 def get_langfuse_handler() -> CallbackHandler:
     """Create a Langfuse callback handler from environment variables."""
+    # Langfuse reads LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_HOST from the environment.
     return CallbackHandler(
-        public_key="",
-        secret_key="",
-        host="https://cloud.langfuse.com"
+        public_key=os.environ.get("LANGFUSE_PUBLIC_KEY", ""),
+        secret_key=os.environ.get("LANGFUSE_SECRET_KEY", ""),
+        host=os.environ.get("LANGFUSE_HOST", "https://cloud.langfuse.com"),
     )
 
-os.environ["OPENAI_API_KEY"] = ""
+# OPENAI_API_KEY is read from the environment (see .env.example).
 
 class State(TypedDict):
     messages: Annotated[list, add_messages]
